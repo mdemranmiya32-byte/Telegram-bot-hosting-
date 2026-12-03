@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: file-host-bot
+    runtime: python
+    plan: starter            # persistent disk-এর জন্য paid plan লাগে
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    disk:
+      name: bot-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATA_DIR
+        value: /data
+      - key: USDT_BDT_RATE
+        value: "120"
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: OWNER_USERNAME
+        sync: false
+      - key: UPDATE_CHANNEL
+        sync: false
+      - key: BINANCE_API_KEY
+        sync: false
+      - key: BINANCE_SECRET_KEY
+        sync: false
+      - key: BINANCE_PAY_ID
+        sync: false
